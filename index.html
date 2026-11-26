@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>好きな歌</title>
+  <script>
+    const SONGS = [
+      // KMNZ (9曲)
+      { artist: "KMNZ", title: "MiMiMi", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "KMNZ", title: "synchronizer", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "KMNZ", title: "Banger!!!", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "KMNZ", title: "OPENER", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "KMNZ", title: "POSSE", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "KMNZ", title: "DROP IN", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "KMNZ", title: "BE NOISY", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "KMNZ", title: "VERSE", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "KMNZ", title: "STAR-LIGHT", url: "https://www.youtube.com/watch?v=..." },
+
+      // 春猿火 (9曲)
+      { artist: "春猿火", title: "PAUSE", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "春猿火", title: "LOVEい", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "春猿火", title: "SWIPE", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "春猿火", title: "META", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "春猿火", title: "巫女", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "春猿火", title: "身空歌", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "春猿火", title: "台風の子", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "春猿火", title: "自由までの距離", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "春猿火", title: "百花繚乱", url: "https://www.youtube.com/watch?v=..." },
+
+      // コラボ,V.W.P派生曲 (5曲)
+      { artist: "R SOUND DESIGN", title: "デブリーフィング feat. 春猿火", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "Guiano", title: "天照ダウン feat. 春猿火", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "春猿火 × ヰ世界情緒", title: "CALL", url: "https://www.youtube.com/watch?v=3WSrFlJ2Nsw" },
+      { artist: "春猿火 × 幸祜", title: "逆絶", url: "https://www.youtube.com/watch?v=JPbjBwNldr0" },
+      { artist: "春猿火 × ヰ世界情緒", title: "牢獄", url: "https://www.youtube.com/watch?v=aJhvIQw96RI" },
+
+      // V.W.P (7曲)
+      { artist: "V.W.P", title: "電脳", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "V.W.P", title: "共鳴", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "V.W.P", title: "定命", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "V.W.P", title: "感情", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "V.W.P", title: "歌姫", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "V.W.P", title: "魔女(真)", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "V.W.P", title: "幻界", url: "https://www.youtube.com/watch?v=..." },
+
+      // 明透 (9曲)
+      { artist: "明透", title: "PlayFull", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "明透", title: "HOME", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "明透", title: "Link", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "明透", title: "Shiny", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "明透", title: "インパーフェクト", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "明透", title: "ライトイヤーズ", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "明透", title: "アイノ最適解", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "明透", title: "スペクトラム", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "明透", title: "illumina", url: "https://www.youtube.com/watch?v=..." },
+
+      // VESPERBELL (5曲)
+      { artist: "VESPERBELL", title: "或いは虚空に夢を視る", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "VESPERBELL", title: "RISE", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "VESPERBELL", title: "visions", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "VESPERBELL", title: "no more!!", url: "https://www.youtube.com/watch?v=..." },
+      { artist: "VESPERBELL", title: "rampage", url: "https://www.youtube.com/watch?v=..." },
+
+      // DAZBEE (5曲)
+      { artist: "DAZBEE", title: "bamu", url: "https://www.youtube.com/watch?v=uiaSXgLyugc" },
+      { artist: "DAZBEE", title: "愛じゃない", url: "https://www.youtube.com/watch?v=gqUStT2oax0" },
+      { artist: "DAZBEE", title: "オセロ", url: "https://www.youtube.com/watch?v=HbBPw-EPebM" },
+      { artist: "DAZBEE", title: "イビツナコトバ", url: "https://www.youtube.com/watch?v=f09oTPk4hTY" },
+      { artist: "DAZBEE", title: "アディオス", url: "https://www.youtube.com/watch?v=Y732jibDixc" }
+    ];
+    const random = Math.floor(Math.random() * SONGS.length);
+    const url = SONGS[random].url;
+    window.location.replace(url);
+  </script>
+</head>
+
+<body>
+  <p>ロード中</p>
+</body>
+
+</html>
